@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+/* Заставляем страницу быть на весь экран без отступов */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden; /* Убираем горизонтальный скролл */
+  background-color: #f9fafb;
+  font-family: "Inter", sans-serif;
+}
+
+.login-gs-frame-login-gs {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  width: 100vw; /* Вся ширина экрана */
+  height: 100vh; /* Вся высота экрана */
+  max-width: 100%;
+  background-color: #f9fafb;
+}
+
+/* === ЛЕВАЯ КОЛОНКА === */
+.login-gs-frame-left-column-uk {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  width: 50%; /* Половина экрана */
+  height: 100vh;
+  padding: 60px; /* Немного уменьшил отступы для адаптивности */
+  background-image: linear-gradient(180deg, #2e8177 0%, #296b63 100%);
+}
+
+.login-gs-frame-brand-top-jj {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+}
+
+.login-gs-frame-logo-shield8i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+.login-gs-vector-chart-network80 {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.login-gs-text-stremt1s2 {
+  color: #fff;
+  font-family: "Outfit", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* Иллюстрации */
+.login-gs-frame-illustrati-section-qr {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 548px;
+}
+
+.login-gs-image-young-man-m8 {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 50px;
+}
+
+.login-gs-text5l2 {
+  color: #fff;
+  font-family: "Outfit", sans-serif;
+  font-size: 38px; /* Чуть меньше для адаптива */
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.login-gs-text-ec2 {
+  color: #e0e7ff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.login-gs-text-all-rights3b2 {
+  color: #0eefa4;
+  font-size: 13px;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* === ПРАВАЯ КОЛОНКА === */
+.login-gs-frame-right-column-mf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 50%; /* Вторая половина экрана */
+  height: 100vh;
+  padding: 60px;
+  background-color: #fff;
+}
+
+.login-gs-frame-form-container-xg {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 420px; /* Ограничиваем только форму, а не всю колонку */
+}
+
+.login-gs-frame-form-header0d {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-gs-text-welcome-back-be2 {
+  color: #111827;
+  font-family: "Outfit", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.login-gs-text-uj2 {
+  color: #4b5563;
+  font-size: 15px;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Поля ввода */
+.login-gs-frame-fields-eu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.login-gs-frame-email-field3t,
+.login-gs-frame-password-field60 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.login-gs-text-email-address8x2,
+.login-gs-text-password-bu2 {
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Инпуты */
+.login-gs-frame-input-box-jy,
+.login-gs-frame-input-box-xw {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.login-gs-frame-input-box-jy {
+  border: 1px solid #e5e7eb;
+  background-color: #fff;
+}
+
+.login-gs-frame-input-box-jy:focus {
+  border-color: #2e8177;
+}
+
+.login-gs-frame-input-box-xw {
+  border: 2px solid #2e8177;
+  background-color: #fff;
+  padding: 0 16px;
+  gap: 8px;
+}
+
+.login-gs-text-p51 {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  color: #111827;
+  background: transparent;
+  -webkit-text-security: disc;
+}
+
+.login-gs-frame-icon-wrapper06 {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.login-gs-vector-eye-ov {
+  width: 18px;
+  height: 18px;
+}
+
+.login-gs-frame0t {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-gs-text-forgot-mv2 {
+  color: #2e8177;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Кнопки */
+.login-gs-frame-actions-a3 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.login-gs-frame-submit-btn-z2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  background-color: #2e8177;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: none;
+}
+
+.login-gs-frame-submit-btn-z2:hover {
+  background-color: #256b62;
+}
+
+.login-gs-text-sign-o12 {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  text-align: center;
+}
+
+.login-gs-frame-d0 {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.login-gs-text-new-sphere1z2 {
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.login-gs-text-create-account-qy2 {
+  color: #2e8177;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* === АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ === */
+@media (max-width: 768px) {
+  .login-gs-frame-login-gs {
+    flex-direction: column; /* Ставим колонки друг под другом */
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .login-gs-frame-left-column-uk,
+  .login-gs-frame-right-column-mf {
+    width: 100%; /* На всю ширину */
+    height: auto;
+    padding: 40px 20px; /* Уменьшаем отступы по бокам на мобилках */
+  }
+  
+  .login-gs-frame-right-column-mf {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
