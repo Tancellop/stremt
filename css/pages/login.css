@@ -1,318 +1,266 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@700;800&display=swap');
+/* ============================================================
+   Login page — full-screen split layout
+   ============================================================ */
 
-* {
-  box-sizing: border-box;
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-page);
 }
 
-/* Заставляем страницу быть на весь экран без отступов */
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100vw;
-  height: 100vh;
-  overflow-x: hidden; /* Убираем горизонтальный скролл */
-  background-color: #f9fafb;
-  font-family: "Inter", sans-serif;
-}
-
-.login-gs-frame-login-gs {
-  display: flex;
-  flex-direction: row;
+/* ---------- Left column (brand / promo) ---------- */
+.login__left {
   position: relative;
-  width: 100vw; /* Вся ширина экрана */
-  height: 100vh; /* Вся высота экрана */
-  max-width: 100%;
-  background-color: #f9fafb;
-}
-
-/* === ЛЕВАЯ КОЛОНКА === */
-.login-gs-frame-left-column-uk {
+  background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+  color: #fff;
+  padding: var(--sp-10);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  overflow: hidden;
+}
+
+.login__left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(52, 211, 153, 0.25) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.18) 0%, transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+  pointer-events: none;
+}
+
+.login__brand {
   position: relative;
-  width: 50%; /* Половина экрана */
-  height: 100vh;
-  padding: 60px; /* Немного уменьшил отступы для адаптивности */
-  background-image: linear-gradient(180deg, #2e8177 0%, #296b63 100%);
-}
-
-.login-gs-frame-brand-top-jj {
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: fit-content;
+  gap: var(--sp-3);
 }
 
-.login-gs-frame-logo-shield8i {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.login__logo {
   width: 40px;
-  height: 36px;
-  border-radius: 10px;
-  background-color: #fff;
-}
-
-.login-gs-vector-chart-network80 {
-  width: 20px;
-  height: 20px;
-  display: block;
-}
-
-.login-gs-text-stremt1s2 {
+  height: 40px;
+  border-radius: var(--r-md);
+  background: var(--accent);
   color: #fff;
-  font-family: "Outfit", sans-serif;
-  font-size: 26px;
-  font-weight: 800;
-  margin: 0;
-}
-
-/* Иллюстрации */
-.login-gs-frame-illustrati-section-qr {
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-  width: 100%;
-  max-width: 548px;
-}
-
-.login-gs-image-young-man-m8 {
-  width: 100%;
-  max-width: 900px;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  border-radius: 50px;
-}
-
-.login-gs-text5l2 {
-  color: #fff;
-  font-family: "Outfit", sans-serif;
-  font-size: 38px; /* Чуть меньше для адаптива */
-  font-weight: 700;
-  line-height: 1.2;
-  margin: 0;
-}
-
-.login-gs-text-ec2 {
-  color: #e0e7ff;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.login-gs-text-all-rights3b2 {
-  color: #0eefa4;
-  font-size: 13px;
-  font-weight: 400;
-  margin: 0;
-}
-
-/* === ПРАВАЯ КОЛОНКА === */
-.login-gs-frame-right-column-mf {
-  display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 50%; /* Вторая половина экрана */
-  height: 100vh;
-  padding: 60px;
-  background-color: #fff;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-xl);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.45);
 }
 
-.login-gs-frame-form-container-xg {
+.login__brand-name {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+}
+
+.login__illustration {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  align-items: center;
+  text-align: center;
+  gap: var(--sp-5);
+  padding: var(--sp-6) 0;
+}
+
+.login__illustration img {
+  max-width: 460px;
   width: 100%;
-  max-width: 420px; /* Ограничиваем только форму, а не всю колонку */
+  height: auto;
+  border-radius: var(--r-2xl);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
 }
 
-.login-gs-frame-form-header0d {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.login__illustration-title {
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
 }
 
-.login-gs-text-welcome-back-be2 {
-  color: #111827;
-  font-family: "Outfit", sans-serif;
-  font-size: 32px;
-  font-weight: 700;
-  margin: 0;
+.login__illustration-sub {
+  font-size: var(--fs-md);
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  max-width: 440px;
 }
 
-.login-gs-text-uj2 {
-  color: #4b5563;
-  font-size: 15px;
-  font-weight: 400;
-  margin: 0;
+.login__footer {
+  position: relative;
+  z-index: 1;
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.5);
 }
 
-/* Поля ввода */
-.login-gs-frame-fields-eu {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 100%;
-}
-
-.login-gs-frame-email-field3t,
-.login-gs-frame-password-field60 {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-}
-
-.login-gs-text-email-address8x2,
-.login-gs-text-password-bu2 {
-  color: #4b5563;
-  font-size: 13px;
-  font-weight: 600;
-  margin: 0;
-}
-
-/* Инпуты */
-.login-gs-frame-input-box-jy,
-.login-gs-frame-input-box-xw {
+/* ---------- Right column (form) ---------- */
+.login__right {
   display: flex;
   align-items: center;
+  justify-content: center;
+  padding: var(--sp-10);
+}
+
+.login__form {
   width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+.login__form-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.login__form-title {
+  font-size: var(--fs-5xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.login__form-subtitle {
+  font-size: var(--fs-md);
+  color: var(--text-tertiary);
+}
+
+.login__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.login__field-label {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+}
+
+.login__field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.login__field-link {
+  font-size: var(--fs-base);
+  color: var(--accent);
+  font-weight: var(--fw-medium);
+}
+
+.login__field-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.login__input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg-subtle);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
   height: 48px;
-  padding: 0 16px;
-  border-radius: 12px;
-  font-size: 14px;
-  outline: none;
+  transition: border-color var(--t-base), background var(--t-base);
 }
 
-.login-gs-frame-input-box-jy {
-  border: 1px solid #e5e7eb;
-  background-color: #fff;
+.login__input-box:focus-within {
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
 }
 
-.login-gs-frame-input-box-jy:focus {
-  border-color: #2e8177;
-}
-
-.login-gs-frame-input-box-xw {
-  border: 2px solid #2e8177;
-  background-color: #fff;
-  padding: 0 16px;
-  gap: 8px;
-}
-
-.login-gs-text-p51 {
-  flex-grow: 1;
+.login__input-box input {
+  flex: 1;
+  height: 100%;
+  padding: 0 var(--sp-4);
+  background: transparent;
+  font-size: var(--fs-md);
+  color: var(--text-primary);
   border: none;
   outline: none;
-  padding: 0;
-  margin: 0;
-  font-size: 14px;
-  color: #111827;
-  background: transparent;
-  -webkit-text-security: disc;
 }
 
-.login-gs-frame-icon-wrapper06 {
+.login__input-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.login__input-box .login__eye {
+  width: 44px;
+  height: 100%;
   display: flex;
   align-items: center;
-  cursor: pointer;
+  justify-content: center;
+  color: var(--text-tertiary);
+  cursor: default;
 }
 
-.login-gs-vector-eye-ov {
+.login__input-box .login__eye img {
   width: 18px;
   height: 18px;
 }
 
-.login-gs-frame0t {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.login-gs-text-forgot-mv2 {
-  color: #2e8177;
-  font-size: 12px;
-  font-weight: 600;
-  margin: 0;
-  cursor: pointer;
-}
-
-/* Кнопки */
-.login-gs-frame-actions-a3 {
+.login__actions {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  width: 100%;
+  gap: var(--sp-4);
 }
 
-.login-gs-frame-submit-btn-z2 {
+.login__submit {
+  height: 48px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--r-md);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-accent);
+  transition: background var(--t-base), transform var(--t-fast);
+}
+
+.login__submit:hover {
+  background: var(--accent-hover);
+}
+
+.login__submit:active {
+  transform: translateY(1px);
+}
+
+.login__alt {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 50px;
-  background-color: #2e8177;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  border: none;
+  gap: var(--sp-2);
+  font-size: var(--fs-md);
+  color: var(--text-tertiary);
 }
 
-.login-gs-frame-submit-btn-z2:hover {
-  background-color: #256b62;
+.login__alt-link {
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
 }
 
-.login-gs-text-sign-o12 {
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  margin: 0;
-  text-align: center;
+.login__alt-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
-.login-gs-frame-d0 {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-}
-
-.login-gs-text-new-sphere1z2 {
-  color: #4b5563;
-  font-size: 14px;
-  font-weight: 400;
-  margin: 0;
-}
-
-.login-gs-text-create-account-qy2 {
-  color: #2e8177;
-  font-size: 14px;
-  font-weight: 600;
-  margin: 0;
-  cursor: pointer;
-}
-
-/* === АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ === */
-@media (max-width: 768px) {
-  .login-gs-frame-login-gs {
-    flex-direction: column; /* Ставим колонки друг под другом */
-    height: auto;
-    min-height: 100vh;
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
   }
-  
-  .login-gs-frame-left-column-uk,
-  .login-gs-frame-right-column-mf {
-    width: 100%; /* На всю ширину */
-    height: auto;
-    padding: 40px 20px; /* Уменьшаем отступы по бокам на мобилках */
-  }
-  
-  .login-gs-frame-right-column-mf {
-    padding-top: 60px;
-    padding-bottom: 60px;
+  .login__left {
+    display: none;
   }
 }

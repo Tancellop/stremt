@@ -1,0 +1,124 @@
+/* ============================================================
+   Sidebar navigation
+   ============================================================ */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3);
+  border-radius: var(--r-md);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  position: relative;
+  transition: background var(--t-base), color var(--t-base);
+}
+
+.sidebar__item:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.sidebar__item.is-active {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.sidebar__item.is-active .sidebar__icon {
+  color: var(--accent);
+}
+
+.sidebar__icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  transition: color var(--t-base);
+}
+
+.sidebar__item:hover .sidebar__icon {
+  color: var(--text-primary);
+}
+
+.sidebar__label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.sidebar__badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar__divider {
+  height: 1px;
+  background: var(--border-light);
+  margin: var(--sp-3) var(--sp-2);
+}
+
+.sidebar__user-card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  transition: background var(--t-base);
+  cursor: pointer;
+}
+
+.sidebar__user-card:hover {
+  background: var(--bg-subtle);
+}
+
+.sidebar__user-card img,
+.sidebar__user-card .avatar-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-full);
+  flex-shrink: 0;
+}
+
+.sidebar__user-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.sidebar__user-name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar__user-handle {
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

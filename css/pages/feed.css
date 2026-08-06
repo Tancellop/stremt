@@ -1,0 +1,141 @@
+/* ============================================================
+   Home Feed page
+   ============================================================ */
+
+.feed-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  width: 100%;
+}
+
+/* Right rail widgets */
+.widget {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-sm);
+  padding: var(--sp-5);
+}
+
+.widget__title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--sp-3);
+}
+
+/* Trending list */
+.trending-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: color var(--t-base);
+}
+
+.trending-item:last-child {
+  border-bottom: none;
+}
+
+.trending-item:hover .trending-tag {
+  color: var(--accent);
+}
+
+.trending-tag {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  transition: color var(--t-base);
+}
+
+.trending-count {
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+}
+
+/* Suggested users */
+.suggest-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.suggest-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+}
+
+.suggest-item .avatar,
+.suggest-item .avatar-fallback {
+  width: 36px;
+  height: 36px;
+}
+
+.suggest-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.suggest-name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggest-handle {
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.orbit-btn {
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text-secondary);
+  border-radius: var(--r-full);
+  padding: 4px 14px;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: background var(--t-base), color var(--t-base),
+    border-color var(--t-base);
+}
+
+.orbit-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.orbit-btn.is-following {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent-bg-strong);
+}
+
+/* Footer mini */
+.feed-footer {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  padding: var(--sp-2) var(--sp-1);
+  text-align: center;
+}

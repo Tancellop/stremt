@@ -1,109 +1,97 @@
-<div>
-  <link href="./login-gs.css" rel="stylesheet" />
-  <div id="n29" class="login-gs-frame-login-gs">
-    <div id="n210" class="login-gs-frame-left-column-uk">
-      <div id="n211" class="login-gs-frame-brand-top-jj">
-        <div id="n212" class="login-gs-frame-logo-shield8i">
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stremt — Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/components/button.css" />
+    <link rel="stylesheet" href="./css/pages/login.css" />
+  </head>
+  <body>
+    <main class="login">
+      <!-- Left brand column -->
+      <section class="login__left">
+        <div class="login__brand">
+          <div class="login__logo">S</div>
+          <span class="login__brand-name">Stremt</span>
+        </div>
+
+        <div class="login__illustration">
           <img
-            src="C:\stremt\assets\icons\chart-network.png"
-            alt="chart network"
-            width="20"
-            height="20"
-            id="n2834"
-            class="login-gs-vector-chart-network80"
-            />
-        </div>
-        <div id="n214" class="login-gs-text-stremt1s1">
-          <p class="login-gs-text-stremt1s2">Stremt</p>
-        </div>
-      </div>
-      <div id="n215" class="login-gs-frame-illustrati-section-qr">
-        <img
-          src="C:\stremt\assets\images\young-man-gaming-with-vr-headset 1.png"
-          alt="young man gaming vr headset"
-          width="510"
-          height="340"
-          id="n12"
-          class="login-gs-image-young-man-m8"
+            src="./assets/images/young-man-gaming-with-vr-headset 1.png"
+            alt="Connect in your own orbit"
           />
-        <div id="n217" class="login-gs-text5l1">
-          <p class="login-gs-text5l2">Connect in your own orbit.</p>
-        </div>
-        <div id="n218" class="login-gs-text-ec1">
-          <p class="login-gs-text-ec2">
+          <h2 class="login__illustration-title">Connect in your own orbit.</h2>
+          <p class="login__illustration-sub">
             A modern workspace and network designed to aggregate your thoughts,
             spark discussions, and build meaningful networks without the noise.
           </p>
         </div>
-      </div>
-      <div id="n219" class="login-gs-text-all-rights3b1">
-        <p class="login-gs-text-all-rights3b2">
-          © 2026 Stremt Technology Inc. All rights reserved.
-        </p>
-      </div>
-    </div>
-    <div id="n220" class="login-gs-frame-right-column-mf">
-      <div id="n221" class="login-gs-frame-form-container-xg">
-        <div id="n222" class="login-gs-frame-form-header0d">
-          <div id="n223" class="login-gs-text-welcome-back-be1">
-            <p class="login-gs-text-welcome-back-be2">Welcome back</p>
+
+        <p class="login__footer">© 2026 Stremt Technology Inc. All rights reserved.</p>
+      </section>
+
+      <!-- Right form column -->
+      <section class="login__right">
+        <form class="login__form" action="./index.html" method="get">
+          <header class="login__form-header">
+            <h1 class="login__form-title">Welcome back</h1>
+            <p class="login__form-subtitle">
+              Sign in to see what's spinning in your spaces.
+            </p>
+          </header>
+
+          <div class="login__field">
+            <label class="login__field-label" for="email">Email Address</label>
+            <div class="login__input-box">
+              <input
+                id="email"
+                type="email"
+                name="email"
+                placeholder="you@stremt.io"
+                autocomplete="email"
+                required
+              />
+            </div>
           </div>
-          <div id="n224" class="login-gs-text-uj1">
-            <p class="login-gs-text-uj2">
-              Sign in to see what&apos;s spinning in your spaces.
+
+          <div class="login__field">
+            <div class="login__field-row">
+              <label class="login__field-label" for="password">Password</label>
+              <a class="login__field-link" href="#">Forgot?</a>
+            </div>
+            <div class="login__input-box">
+              <input
+                id="password"
+                type="password"
+                name="password"
+                placeholder="••••••••••••"
+                autocomplete="current-password"
+                required
+              />
+              <span class="login__eye" aria-hidden="true">
+                <img src="./assets/icons/eye.png" alt="eye" />
+              </span>
+            </div>
+          </div>
+
+          <div class="login__actions">
+            <button type="submit" class="login__submit">Sign In</button>
+            <p class="login__alt">
+              New to Sphere?
+              <a class="login__alt-link" href="#">Create an account</a>
             </p>
           </div>
-        </div>
-        <div id="n238" class="login-gs-frame-fields-eu">
-          <div id="n239" class="login-gs-frame-email-field3t">
-            <div id="n240" class="login-gs-text-email-address8x1">
-              <p class="login-gs-text-email-address8x2">Email Address</p>
-            </div>
-            <div id="n241" class="login-gs-frame-input-box-jy"></div>
-          </div>
-          <div id="n243" class="login-gs-frame-password-field60">
-            <div id="n244" class="login-gs-frame0t">
-              <div id="n245" class="login-gs-text-password-bu1">
-                <p class="login-gs-text-password-bu2">Password</p>
-              </div>
-              <div id="n246" class="login-gs-text-forgot-mv1">
-                <p class="login-gs-text-forgot-mv2">Forgot?</p>
-              </div>
-            </div>
-            <div id="n247" class="login-gs-frame-input-box-xw">
-              <div id="n248" class="login-gs-text-p51">
-                <p class="login-gs-text-p52">••••••••••••</p>
-              </div>
-              <div id="n249" class="login-gs-frame-icon-wrapper06">
-                <img
-                  src="C:\stremt\assets\icons\eye.png"
-                  alt="eye"
-                  width="18"
-                  height="18"
-                  id="n2831"
-                  class="login-gs-vector-eye-ov"
-                  />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div id="n251" class="login-gs-frame-actions-a3">
-          <div id="n252" class="login-gs-frame-submit-btn-z2">
-            <div id="n253" class="login-gs-text-sign-o11">
-              <p class="login-gs-text-sign-o12">Sign In</p>
-            </div>
-          </div>
-          <div id="n254" class="login-gs-frame-d0">
-            <div id="n255" class="login-gs-text-new-sphere1z1">
-              <p class="login-gs-text-new-sphere1z2">New to Sphere?</p>
-            </div>
-            <div id="n256" class="login-gs-text-create-account-qy1">
-              <p class="login-gs-text-create-account-qy2">Create an account</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<link href="C:\stremt\css\pages\login.css" rel="stylesheet" />
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

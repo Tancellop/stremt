@@ -1,52 +1,73 @@
-# 🚀 Stremt — Социальная сеть
+# Stremt — Social Network UI
 
-**Stremt** — это современный макет социальной сети с чистым интерфесом в изумрудных тонах, встроенным мессенджером, лентой новостей и профилями пользователей.
+Modern social network layout with a clean emerald-themed interface, built with pure **HTML + CSS**. Simple page-to-page navigation via `<a href>` links — no JavaScript framework, no SPA router.
 
----
+## Pages
 
-## 📸 Скриншоты и Дизайн
+| File                  | Description                                                  |
+| --------------------- | ------------------------------------------------------------ |
+| `login.html`          | Full-screen split login with brand promo + form              |
+| `index.html`          | Home Feed — composer, posts, trending, who-to-orbit widgets  |
+| `explore.html`        | Explore Sphere — tag filters + 3-column card grid            |
+| `messenger.html`      | 3-pane chat: sidebar / chat list / conversation              |
+| `profile.html`        | User profile with banner, stats, tabs, post grid             |
+| `notifications.html`  | Notifications list with typed icons (like/follow/reply/share) |
 
-Дизайн проекта разработан в Figma и включает 6 основных экранов:
-* 🔐 **Login** — Эффектная страница входа с видео/VR-промо блоком
-* 🏠 **Home Feed** — Главная лента постов с виджетами и рекомендациями
-* 👤 **User Profile** — Персональная страница с обложкой и карточками проектов
-* 💬 **Messenger** — Двухпанельный чат для переписки
-* 🔍 **Explore** — Раздел «Интересное» для поиска нового контента
-* 🔔 **Notifications** — Панель уведомлений
+## Architecture
 
----
-
-## 🛠️ Технологии
-
-* **HTML5** — Семантическая разметка
-* **CSS3** — CSS Grid, Flexbox, CSS Variables (Design Tokens)
-* **JavaScript (ES6+)** — Модульная структура скриптов
-* **Git & GitHub** — Контроль версий и совместная разработка
-
----
-
-## 📁 Структура проекта
-
-```text
+```
 stremt/
-├── index.html           # Главная страница (Feed)
-├── login.html           # Вход / Регистрация
-├── profile.html         # Профиль пользователя
-├── messenger.html       # Сообщения
-├── explore.html         # Обзор / Тренды
-├── notifications.html   # Уведомления
+├── index.html              # Home Feed
+├── login.html              # Sign-in
+├── profile.html            # User profile
+├── messenger.html          # Messages
+├── explore.html            # Explore / Trends
+├── notifications.html      # Notifications
 │
-├── assets/              # Графика и медиафайлы
-│   ├── icons/           # SVG-иконки
-│   └── images/          # Картинки и аватарки
+├── assets/
+│   ├── icons/              # eye.png, chart-network.png
+│   └── images/             # young-man-gaming-with-vr-headset 1.png
 │
-├── css/                 # Стили
-│   ├── variables.css    # Цвета, шрифты и переменные
-│   ├── main.css         # Базовая сетка приложения
-│   ├── components/      # Повторяющиеся UI-блоки (navbar, sidebar, post...)
-│   └── pages/           # Стили конкретных страниц
+├── css/
+│   ├── variables.css       # Design tokens (colors, spacing, radii, shadows)
+│   ├── reset.css           # Reset + full-height base
+│   ├── main.css            # App shell: navbar + layout grid
+│   ├── components/
+│   │   ├── navbar.css      # (reserved — navbar styles live in main.css)
+│   │   ├── sidebar.css     # Left navigation
+│   │   ├── button.css      # Buttons, chips, orbit buttons
+│   │   ├── card.css        # Generic card + media gradients + banner
+│   │   └── post.css        # Post cards + composer
+│   └── pages/
+│       ├── login.css
+│       ├── feed.css        # Home feed widgets (trending, suggestions)
+│       ├── explore.css
+│       ├── messenger.css
+│       ├── profile.css
+│       └── notifications.css
 │
-└── js/                  # Скрипты
-    ├── main.js          # Главная точка входа JS
-    ├── modules/         # Логика компонентов
-    └── pages/           # Скрипты страниц
+└── js/                     # (empty — kept for future use)
+    ├── main.js
+    ├── modules/
+    └── pages/
+```
+
+## Design System
+
+- **Primary color:** Emerald-600 `#059669`
+- **Background:** `#F9FAFB`
+- **Surface:** `#FFFFFF`
+- **Font:** Inter (loaded from Google Fonts)
+- **Border radius:** 8 / 12 / 16 / 9999px scale
+- **All pages** fill the full viewport height (`min-height: 100vh`).
+
+## Navigation
+
+All pages link to each other through plain `<a href="./page.html">` anchors.
+The shared left sidebar highlights the current page via the `is-active` class
+on the corresponding `.sidebar__item`.
+
+## How to run
+
+Just open `login.html` (or `index.html`) in a browser. No build step, no
+server required.
