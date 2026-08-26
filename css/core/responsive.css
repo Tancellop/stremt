@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Stremt — адаптивность
+   ========================================================================== */
+
+/* Широкие экраны */
+@media (max-width: 1280px) {
+  :root {
+    --rail-w: 268px;
+    --side-w: 220px;
+    --gap: 18px;
+  }
+}
+
+/* Планшет: убираем правую колонку */
+@media (max-width: 1100px) {
+  .shell {
+    grid-template-columns: var(--side-w) minmax(0, 1fr);
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero__art { order: -1; }
+  .hero__float--1 { left: 8px; }
+  .hero__float--2 { right: 8px; }
+
+  .metric-strip { grid-template-columns: repeat(2, 1fr); }
+
+  .auth { grid-template-columns: 1fr; }
+  .auth__left { display: none; }
+
+  .settings-layout { grid-template-columns: 1fr; }
+  .settings-nav {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .settings-nav button { white-space: nowrap; }
+
+  .grid--4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Мобильные: сайдбар в drawer, нижняя навигация */
+@media (max-width: 860px) {
+  :root {
+    --nav-h: 62px;
+    --gap: 14px;
+  }
+
+  .shell,
+  .shell--wide,
+  .shell--full {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 92px;
+  }
+
+  .shell > .sidebar { display: none; }
+
+  .mobilenav { display: flex; }
+
+  .topnav {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .topnav__search { max-width: none; }
+  .topnav .logo-word { display: none; }
+  .topnav__menu-btn { display: grid !important; }
+
+  /* Шапка на узких экранах: только иконки, без подписей */
+  .topnav__actions { gap: 4px; }
+  .topnav__actions #theme-toggle { display: none; }
+  .profile-chip { padding: 4px; }
+  .profile-chip > span.semi,
+  .profile-chip > svg { display: none; }
+
+  .search-box kbd { display: none; }
+
+  .popover {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    top: calc(var(--nav-h) + 8px);
+    width: auto;
+    max-height: 72vh;
+  }
+
+  .messenger {
+    grid-template-columns: minmax(0, 1fr);
+    height: calc(100vh - var(--nav-h) - 100px);
+  }
+
+  .messenger.show-chat .chat-list { display: none; }
+  .messenger:not(.show-chat) .chat-view { display: none; }
+  .chat-back { display: grid !important; }
+
+  .grid--2,
+  .grid--3,
+  .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .metric-strip { grid-template-columns: repeat(2, 1fr); padding: 20px; }
+
+  .profile-avatar { margin-top: -44px; }
+  .profile-stats { gap: 16px; }
+
+  .game-hero__poster { width: 108px; margin-top: -56px; font-size: 34px; }
+
+  .landing__links { display: none; }
+
+  .toasts { right: 10px; left: 10px; bottom: 74px; max-width: none; }
+
+  .modal { max-height: 92vh; }
+
+  .bracket { gap: 16px; }
+  .bracket__round { min-width: 168px; }
+}
+
+/* Компакт */
+@media (max-width: 560px) {
+  body { font-size: 14.5px; }
+
+  /* Карточки турниров и кланов в одну колонку — иначе счётчик не помещается */
+  #t-list,
+  #clans-list { grid-template-columns: minmax(0, 1fr); }
+
+  .page-head,
+  .page-head .row { flex-wrap: wrap; }
+
+  .countdown__unit { min-width: 44px; padding: 6px 4px; }
+  .countdown { gap: 6px; }
+
+  .topnav__actions #msg-btn { display: none; }
+  .search-box { height: 40px; padding: 0 12px; }
+  .icon-btn { width: 38px; height: 38px; }
+
+  .shell { padding-left: 12px; padding-right: 12px; }
+
+  .grid--2,
+  .grid--3,
+  .grid--4,
+  .grid--auto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .grid--auto-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .podium { grid-template-columns: 1fr; }
+  .podium__slot--1,
+  .podium__slot--2,
+  .podium__slot--3 { order: 0; padding-top: 18px; }
+
+  .metric-strip { grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .post { padding: 14px; border-radius: var(--r-md); }
+  .composer { padding: 14px; }
+
+  .post__actions .act span { display: none; }
+  .post__actions .act { padding: 0 10px; }
+
+  .profile-stats { gap: 14px; }
+  .stat-block__value { font-size: 18px; }
+
+  .explore-masonry { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; }
+
+  .lb-table th:nth-child(4),
+  .lb-table td:nth-child(4),
+  .lb-table th:nth-child(5),
+  .lb-table td:nth-child(5) { display: none; }
+
+  .tabs .tab { padding: 12px 11px; font-size: 13px; }
+
+  .hero__float { display: none; }
+
+  .auth__right { padding: 20px 16px 40px; }
+}
+
+/* Печать */
+@media print {
+  .topnav,
+  .sidebar,
+  .rail,
+  .mobilenav,
+  .toasts,
+  .composer,
+  .post__actions { display: none !important; }
+
+  body { background: #fff; }
+  .shell { grid-template-columns: 1fr; padding: 0; }
+  .post, .card { box-shadow: none; border-color: #ddd; break-inside: avoid; }
+}

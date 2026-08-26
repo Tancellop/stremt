@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Вход · Stremt</title>
+<meta name="description" content="Вход и регистрация в Stremt — социальной сети для игроков.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232e8177'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='16' cy='9' r='3'/%3E%3Ccircle cx='8' cy='23' r='3'/%3E%3Ccircle cx='24' cy='23' r='3'/%3E%3Cpath d='M14 11.6 9.6 20.4M18 11.6l4.4 8.8M11 23h10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+<!-- общий слой -->
+<link rel="stylesheet" href="../css/core/base.css">
+<link rel="stylesheet" href="../css/core/layout.css">
+<link rel="stylesheet" href="../css/core/components.css">
+<!-- стили этой страницы -->
+<link rel="stylesheet" href="../css/pages/auth.css">
+<!-- адаптив подключается последним, чтобы перебивать оба слоя -->
+<link rel="stylesheet" href="../css/core/responsive.css">
+</head>
+<body data-page="auth">
+
+<main class="auth">
+  <section class="auth__left">
+    <div class="topnav__brand">
+      <span class="logo-badge" style="background:#fff;color:#2e8177"><i data-icon="logo" data-icon-size="22"></i></span>
+      <span class="logo-word" style="color:#fff">Stremt</span>
+    </div>
+    <div>
+      <img class="auth__hero-img" src="../assets/hero-gamer.png" alt="Игрок в VR-шлеме">
+      <h2>Ваша орбита в мире игр.</h2>
+      <p>Пустая сеть, которую наполняете вы: своя лента, своя библиотека игр,
+         свой клан и свои турниры. Ничего чужого и никакой рекламы.</p>
+      <div class="auth__badges">
+        <span class="auth__badge"><i data-icon="gamepad" data-icon-size="15"></i> Игры из открытых каталогов</span>
+        <span class="auth__badge"><i data-icon="image" data-icon-size="15"></i> Свои фото и аватар</span>
+        <span class="auth__badge"><i data-icon="lock" data-icon-size="15"></i> Данные только в браузере</span>
+      </div>
+    </div>
+    <p class="t-sm" style="color:rgba(255,255,255,.7)">© 2026 Stremt. Учебный проект.</p>
+  </section>
+  <section class="auth__right">
+    <div class="auth__form" id="auth-form"></div>
+  </section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ядро -->
+<script src="../js/core/utils.js"></script>
+<script src="../js/core/icons.js"></script>
+<script src="../js/core/defaults.js"></script>
+<script src="../js/core/store.js"></script>
+<script src="../js/core/media.js"></script>
+<script src="../js/core/gamesapi.js"></script>
+<script src="../js/core/auth.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/rail.js"></script>
+<script src="../js/core/layout.js"></script>
+<!-- скрипт этой страницы -->
+<script src="../js/pages/auth.js"></script>
+<script src="../js/core/app.js"></script>
+</body>
+</html>

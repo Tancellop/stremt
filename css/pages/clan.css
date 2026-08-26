@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Stremt — Страница клана
+   ========================================================================== */
+
+/* Крупная иконка отряда в шапке */
+.clan-hero__icon {
+  width: 88px;
+  height: 88px;
+  margin: -46px 0 0;
+  border-radius: 22px;
+  border: 4px solid var(--surface);
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.clan-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r);
+  background: var(--surface-inset);
+  border: 1px solid var(--line);
+}

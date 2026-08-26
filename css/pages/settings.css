@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Stremt — Настройки
+   ========================================================================== */
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.settings-nav { display: flex; flex-direction: column; gap: 4px; position: sticky; top: calc(var(--nav-h) + 24px); }
+
+.settings-nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: var(--r);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-align: left;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.settings-nav button:hover { background: var(--surface-2); color: var(--text); }
+
+.settings-nav button.is-active { background: var(--accent-soft); color: var(--accent); }
+
+.settings-panel { display: flex; flex-direction: column; gap: 22px; }
+
+.theme-preview {
+  height: 74px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+}
+
+.theme-preview__side { width: 34%; background: var(--surface-2); border-right: 1px solid var(--line); }
+
+.theme-preview__main { flex: 1; background: var(--bg); padding: 8px; }
+
+.theme-preview__bar { height: 8px; border-radius: 4px; background: var(--brand-grad); margin-bottom: 6px; width: 70%; }
+
+.theme-preview__line { height: 6px; border-radius: 3px; background: var(--line); margin-bottom: 5px; }

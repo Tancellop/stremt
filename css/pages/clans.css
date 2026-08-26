@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Stremt — Список кланов
+   ========================================================================== */
+
+/* Сетка кланов подстраивается под ширину */
+#clans-list {
+  align-items: stretch;
+}
+
+.clans-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 22px;
+  border-radius: var(--r-lg);
+  background: var(--brand-grad);
+  color: #fff;
+  box-shadow: var(--shadow-accent);
+}
+
+.clans-hero h3 {
+  color: #fff;
+  font-family: var(--font-display);
+}
+
+.clans-hero p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  max-width: 520px;
+}

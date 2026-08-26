@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Stremt — Каталог игр
+   ========================================================================== */
+
+/* Лента жанров под панелью фильтров */
+#genre-chips {
+  padding-bottom: 2px;
+}
+
+/* Результаты поиска во внешнем каталоге */
+.api-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.api-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.api-source--free {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Заглушка каталога, когда игр ещё нет */
+.catalog-empty {
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  border-radius: var(--r-lg);
+  border: 2px dashed var(--line-strong);
+  text-align: center;
+}

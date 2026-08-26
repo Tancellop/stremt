@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Игры · Stremt</title>
+<meta name="description" content="Каталог игр Stremt: поиск по открытым базам, оценки и личная библиотека.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232e8177'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='16' cy='9' r='3'/%3E%3Ccircle cx='8' cy='23' r='3'/%3E%3Ccircle cx='24' cy='23' r='3'/%3E%3Cpath d='M14 11.6 9.6 20.4M18 11.6l4.4 8.8M11 23h10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+<!-- общий слой -->
+<link rel="stylesheet" href="../css/core/base.css">
+<link rel="stylesheet" href="../css/core/layout.css">
+<link rel="stylesheet" href="../css/core/components.css">
+<!-- стили этой страницы -->
+<link rel="stylesheet" href="../css/pages/games.css">
+<!-- адаптив подключается последним, чтобы перебивать оба слоя -->
+<link rel="stylesheet" href="../css/core/responsive.css">
+</head>
+<body data-page="games">
+<header id="topnav"></header>
+
+<div class="shell">
+  <aside id="sidebar" class="sidebar"></aside>
+
+  <main id="content" class="col g16">
+    <div class="page-head">
+      <div>
+        <h2>Каталог игр</h2>
+        <p id="games-count" class="muted">—</p>
+      </div>
+      <button class="btn btn--primary" id="add-game">
+        <i data-icon="plus" data-icon-size="17"></i> Добавить игру
+      </button>
+    </div>
+    <div class="toolbar" id="toolbar"></div>
+    <div class="scroll-x" id="genre-chips"></div>
+    <div id="games-list" class="grid grid--auto"></div>
+  </main>
+  <aside id="rail" class="rail"></aside>
+
+</div>
+
+<nav id="mobilenav"></nav>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ядро -->
+<script src="../js/core/utils.js"></script>
+<script src="../js/core/icons.js"></script>
+<script src="../js/core/defaults.js"></script>
+<script src="../js/core/store.js"></script>
+<script src="../js/core/media.js"></script>
+<script src="../js/core/gamesapi.js"></script>
+<script src="../js/core/auth.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/rail.js"></script>
+<script src="../js/core/layout.js"></script>
+<!-- скрипт этой страницы -->
+<script src="../js/pages/games.js"></script>
+<script src="../js/core/app.js"></script>
+</body>
+</html>

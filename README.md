@@ -1,73 +1,162 @@
-# Stremt — Social Network UI
+# Stremt — социальная сеть для игроков
 
-Modern social network layout with a clean emerald-themed interface, built with pure **HTML + CSS**. Simple page-to-page navigation via `<a href>` links — no JavaScript framework, no SPA router.
+Клиентское веб-приложение на чистых HTML, CSS и JavaScript: лента, каталог игр,
+кланы, турниры, мессенджер, рейтинг, достижения и настройки. Без фреймворков,
+сборщиков и серверной части — всё живёт в `localStorage` браузера.
 
-## Pages
+**Сеть стартует пустой.** Ни демо-постов, ни фейковых игроков, ни ботов: профили,
+игры, публикации, кланы и турниры добавляют сами пользователи. Игры при этом не
+нужно вбивать руками — они ищутся в открытых каталогах (см. ниже).
 
-| File                  | Description                                                  |
-| --------------------- | ------------------------------------------------------------ |
-| `login.html`          | Full-screen split login with brand promo + form              |
-| `index.html`          | Home Feed — composer, posts, trending, who-to-orbit widgets  |
-| `explore.html`        | Explore Sphere — tag filters + 3-column card grid            |
-| `messenger.html`      | 3-pane chat: sidebar / chat list / conversation              |
-| `profile.html`        | User profile with banner, stats, tabs, post grid             |
-| `notifications.html`  | Notifications list with typed icons (like/follow/reply/share) |
+Дизайн-система (teal `#2e8177 → #296b63`, шрифты Inter / Outfit, радиусы 12–20 px,
+фотоматериалы) взята из макетов Stremt.
 
-## Architecture
+---
+
+## Быстрый старт
+
+```bash
+python -m http.server 8000
+```
+
+Откройте <http://localhost:8000/index.html> и создайте аккаунт — первый профиль
+становится первым участником сети. Двойной клик по `index.html` тоже работает в
+Chrome и Firefox, но через локальный сервер надёжнее (некоторые браузеры режут
+`localStorage` для `file://`).
+
+Готовых логинов нет: аккаунт создаётся за минуту, почта нужна только как логин
+и никуда не отправляется.
+
+---
+
+## Архитектура: своя тройка файлов на каждую страницу
+
+У каждой страницы свой HTML, свой CSS и свой JS. Общее — в `core`.
 
 ```
-stremt/
-├── index.html              # Home Feed
-├── login.html              # Sign-in
-├── profile.html            # User profile
-├── messenger.html          # Messages
-├── explore.html            # Explore / Trends
-├── notifications.html      # Notifications
-│
-├── assets/
-│   ├── icons/              # eye.png, chart-network.png
-│   └── images/             # young-man-gaming-with-vr-headset 1.png
-│
+stremt_last/
+├── index.html                 лендинг            → css/pages/landing.css  + js/pages/landing.js
+├── html/
+│   ├── auth.html              вход/регистрация   → css/pages/auth.css     + js/pages/auth.js
+│   ├── feed.html              лента              → css/pages/feed.css     + js/pages/feed.js
+│   ├── explore.html           исследовать        → css/pages/explore.css  + js/pages/explore.js
+│   ├── games.html             каталог игр        → css/pages/games.css    + js/pages/games.js
+│   ├── game.html              страница игры      → css/pages/game.css     + js/pages/game.js
+│   ├── profile.html           профиль            → css/pages/profile.css  + js/pages/profile.js
+│   ├── messages.html          мессенджер         → css/pages/messages.css + js/pages/messages.js
+│   ├── clans.html             список кланов      → css/pages/clans.css    + js/pages/clans.js
+│   ├── clan.html              страница клана     → css/pages/clan.css     + js/pages/clan.js
+│   ├── tournaments.html       турниры            → css/pages/tournaments.css
+│   ├── leaderboard.html       рейтинг            → css/pages/leaderboard.css
+│   ├── notifications.html     уведомления        → css/pages/notifications.css
+│   ├── bookmarks.html         закладки           → css/pages/bookmarks.css
+│   ├── search.html            поиск              → css/pages/search.css
+│   └── settings.html          настройки          → css/pages/settings.css
 ├── css/
-│   ├── variables.css       # Design tokens (colors, spacing, radii, shadows)
-│   ├── reset.css           # Reset + full-height base
-│   ├── main.css            # App shell: navbar + layout grid
-│   ├── components/
-│   │   ├── navbar.css      # (reserved — navbar styles live in main.css)
-│   │   ├── sidebar.css     # Left navigation
-│   │   ├── button.css      # Buttons, chips, orbit buttons
-│   │   ├── card.css        # Generic card + media gradients + banner
-│   │   └── post.css        # Post cards + composer
-│   └── pages/
-│       ├── login.css
-│       ├── feed.css        # Home feed widgets (trending, suggestions)
-│       ├── explore.css
-│       ├── messenger.css
-│       ├── profile.css
-│       └── notifications.css
-│
-└── js/                     # (empty — kept for future use)
-    ├── main.js
-    ├── modules/
-    └── pages/
+│   ├── core/                  общий слой для всех страниц
+│   │   ├── base.css           сброс, дизайн-токены, светлая и тёмная темы, утилиты
+│   │   ├── layout.css         шапка, сайдбар, сетка, мобильная навигация
+│   │   ├── components.css     кнопки, карточки, посты, формы, модалки, тосты, загрузка файлов
+│   │   └── responsive.css     адаптив: 1280 / 1100 / 860 / 560 px
+│   └── pages/                 по одному файлу на страницу
+├── js/
+│   ├── core/
+│   │   ├── utils.js           DOM-хелперы, даты, склонения, аватары, шина событий
+│   │   ├── icons.js           inline-SVG иконки
+│   │   ├── defaults.js        пустая база + каталог достижений
+│   │   ├── store.js           хранилище и все операции над данными
+│   │   ├── media.js           выбор, сжатие и хранение пользовательских картинок
+│   │   ├── gamesapi.js        поиск игр во внешних открытых каталогах
+│   │   ├── auth.js            регистрация, вход, защита страниц
+│   │   ├── ui.js              тосты, модалки, подтверждения, лайтбокс, меню
+│   │   ├── render.js          рендер постов, комментариев, карточек + их действия
+│   │   ├── rail.js            блоки правой колонки
+│   │   ├── layout.js          шапка, меню, поиск, уведомления, темы, хоткеи
+│   │   └── app.js             точка входа, запуск модуля страницы
+│   └── pages/                 по одному модулю на страницу
+└── assets/                    заготовки аватаров, обложка, иллюстрация
 ```
 
-## Design System
+Каждая страница подключает четыре файла `css/core/*` плюс свой `css/pages/<имя>.css`,
+и ядро `js/core/*` плюс свой `js/pages/<имя>.js`.
 
-- **Primary color:** Emerald-600 `#059669`
-- **Background:** `#F9FAFB`
-- **Surface:** `#FFFFFF`
-- **Font:** Inter (loaded from Google Fonts)
-- **Border radius:** 8 / 12 / 16 / 9999px scale
-- **All pages** fill the full viewport height (`min-height: 100vh`).
+---
 
-## Navigation
+## Откуда берутся игры
 
-All pages link to each other through plain `<a href="./page.html">` anchors.
-The shared left sidebar highlights the current page via the `is-active` class
-on the corresponding `.sidebar__item`.
+Каталог наполняют пользователи, но вбивать данные руками не нужно. Поиск идёт по
+двум открытым API — без ключей, регистрации и прокси:
 
-## How to run
+| Источник | Что даёт | Endpoint |
+|---|---|---|
+| **FreeToGame** | free-to-play игры: обложка, жанр, платформа, издатель, описание, скриншоты | `https://www.freetogame.com/api/games`, `/api/game?id=` |
+| **CheapShark** | платные игры по названию + обложка магазина | `https://www.cheapshark.com/api/1.0/games?title=` |
 
-Just open `login.html` (or `index.html`) in a browser. No build step, no
-server required.
+Каталог FreeToGame кэшируется в `localStorage` на сутки. Если интернета нет,
+поиск честно об этом сообщает, и карточку игры можно завести вручную — с названием,
+жанрами, платформами и своей обложкой.
+
+---
+
+## Свои картинки
+
+Загрузить можно откуда угодно: кнопкой, перетаскиванием на композер или вставкой
+из буфера (Ctrl+V).
+
+| Куда | Максимальный размер после сжатия |
+|---|---|
+| Аватар (регистрация и профиль) | 320 px |
+| Обложка профиля | 1280 px |
+| Фото и клипы в постах | 1400 px |
+| Обложка игры | 640 px |
+
+Файл читается локально через `FileReader`, ужимается на `<canvas>` и хранится как
+data URL. Никуда не отправляется. Ограничение исходника — 12 МБ; если `localStorage`
+переполнится, приложение покажет предупреждение вместо тихой потери данных.
+Текущий объём хранилища виден в *Настройки → Внешний вид* и *Настройки → Данные*.
+
+---
+
+## Возможности
+
+**Лента и публикации** — композер с текстом (500 символов), своими фото, клипами,
+опросами и отметкой игры; лайки, комментарии, репосты с цитатой, закладки,
+закрепление и удаление своих постов; вкладки «Всё / Подписки / Популярное»
+и бесконечная прокрутка.
+
+**Игры** — поиск во внешних каталогах и ручное добавление, фильтры по жанру и
+платформе, пять сортировок, сетка и список; страница игры с описанием,
+скриншотами в лайтбоксе, отзывами со звёздами, распределением оценок,
+обсуждением и списком игроков; личная библиотека со статусами и часами.
+
+**Сообщество** — профиль с обложкой, статистикой, уровнем и семью вкладками;
+подписки; кланы с закрытой лентой и составом; турниры со слотами, обратным
+отсчётом, регистрацией и автоматической сеткой; рейтинг с пьедесталом и
+сортировкой по семи показателям; мессенджер с личными и групповыми чатами.
+
+**Прогресс** — XP за посты, комментарии, отзывы, подписки, игры и турниры;
+уровни (`level = ⌊√(xp / 120)⌋ + 1`), монеты, 11 достижений с прогрессом.
+
+**Интерфейс** — светлая и тёмная темы, 6 акцентов, компактный режим, три размера
+шрифта, отключение анимаций; глобальный поиск с живой выдачей; панель уведомлений;
+подсказка «с чего начать» для новичка; адаптив от 340 px с нижней навигацией;
+экспорт и импорт данных в JSON.
+
+**Горячие клавиши** — `/` поиск, `n` новый пост, `t` тема, `?` справка,
+`g` + `f/g/m/e/c/t/l/b/p` переходы по разделам.
+
+---
+
+## Данные
+
+| Ключ `localStorage` | Содержимое |
+|---|---|
+| `stremt.db.v2` | пользователи, посты, игры, отзывы, кланы, чаты, турниры, уведомления |
+| `stremt.session.v1` | id текущего пользователя |
+| `stremt.prefs.v1` | тема, акцент, плотность, приватность, уведомления |
+| `stremt.cache.games.v1` | суточный кэш внешнего каталога игр |
+
+Резервная копия и сброс — в *Настройки → Данные*.
+
+> Пароли хранятся в браузере в виде простого необратимого хеша. Это учебный
+> проект: такой способ не годится для реальной аутентификации.
