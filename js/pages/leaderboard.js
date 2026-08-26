@@ -78,7 +78,11 @@
         state.q = this.value.trim();
         self.render();
       }, 180));
-      host.querySelector("#lb-sort").addEventListener("change", function () {
+      var sortSel = host.querySelector("#lb-sort");
+      /* На телефоне колонки таблицы скрыты, и этот список — единственный
+         способ сменить показатель, поэтому он обязан показывать текущий */
+      sortSel.value = state.sort;
+      sortSel.addEventListener("change", function () {
         state.sort = this.value;
         self.render();
       });
@@ -127,7 +131,8 @@
       host.innerHTML =
         '<table class="lb-table"><thead><tr><th>#</th><th>Игрок</th>' +
         COLUMNS.map(function (c) {
-          return '<th data-sort="' + c.key + '">' + c.label +
+          return '<th data-sort="' + c.key + '"' +
+            (state.sort === c.key ? ' class="is-sorted"' : "") + ">" + c.label +
             (state.sort === c.key ? " " + GH.icon("chevronDown", 12) : "") + "</th>";
         }).join("") +
         "</tr></thead><tbody>" +
@@ -142,7 +147,7 @@
             (u.verified ? '<span class="verified">' + GH.icon("checkCircle", 12) + "</span>" : "") +
             '<br><span class="muted t-xs">@' + U.esc(u.username) + "</span></span></a></td>" +
             COLUMNS.map(function (c) {
-              return '<td class="mono' + (state.sort === c.key ? " bold accent" : "") + '">' +
+              return '<td class="mono' + (state.sort === c.key ? " bold accent is-sorted" : "") + '">' +
                 U.formatNum(r[c.key]) + "</td>";
             }).join("") +
             "</tr>"

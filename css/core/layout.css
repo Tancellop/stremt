@@ -430,7 +430,9 @@
   display: none;
   align-items: center;
   justify-content: space-around;
-  height: 62px;
+  /* Высота фиксированная, а отступ под «домашнюю полоску» iPhone добавляется
+     сверх неё. С height: 62px и border-box отступ съедал бы сами кнопки. */
+  min-height: var(--nav-h);
   padding-bottom: env(safe-area-inset-bottom);
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(14px);

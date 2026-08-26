@@ -58,7 +58,9 @@
   .shell--wide,
   .shell--full {
     grid-template-columns: minmax(0, 1fr);
-    padding-bottom: 92px;
+    /* Нижняя навигация плюс «домашняя полоска» — иначе последний пост
+       оказывается под панелью и до него не долистать */
+    padding-bottom: calc(var(--nav-h) + 30px + env(safe-area-inset-bottom));
   }
 
   .shell > .sidebar { display: none; }
@@ -95,6 +97,8 @@
   .messenger {
     grid-template-columns: minmax(0, 1fr);
     height: calc(100vh - var(--nav-h) - 100px);
+    /* dvh учитывает сворачивание адресной строки; vh выше — запасной вариант */
+    height: calc(100dvh - var(--nav-h) - 100px);
   }
 
   .messenger.show-chat .chat-list { display: none; }
@@ -107,12 +111,35 @@
 
   .metric-strip { grid-template-columns: repeat(2, 1fr); padding: 20px; }
 
-  .profile-avatar { margin-top: -44px; }
-  .profile-stats { gap: 16px; }
+  /* Разметка профиля собирается в profile.js и использует hero-card__*,
+     прежние .profile-avatar / .profile-stats не совпадали ни с чем */
+  .hero-card__avatar { margin-top: -44px; }
+  .hero-card__stats { gap: 16px; }
 
   .game-hero__poster { width: 108px; margin-top: -56px; font-size: 34px; }
 
   .landing__links { display: none; }
+
+  /* Шапка лендинга: бренд + переключатель темы + две кнопки не влезали
+     в 375 px и уводили всю страницу вбок. Оставляем только кнопки входа. */
+  .landing__nav {
+    gap: 10px;
+    height: 64px;
+  }
+
+  .landing__nav .topnav__actions {
+    margin-left: auto;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .landing__nav #theme-toggle { display: none; }
+
+  .landing__nav .btn {
+    padding-left: 12px;
+    padding-right: 12px;
+    white-space: nowrap;
+  }
 
   .toasts { right: 10px; left: 10px; bottom: 74px; max-width: none; }
 
@@ -162,21 +189,168 @@
   .post__actions .act span { display: none; }
   .post__actions .act { padding: 0 10px; }
 
-  .profile-stats { gap: 14px; }
+  .hero-card__stats { gap: 14px; }
   .stat-block__value { font-size: 18px; }
 
   .explore-masonry { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; }
 
-  .lb-table th:nth-child(4),
-  .lb-table td:nth-child(4),
-  .lb-table th:nth-child(5),
-  .lb-table td:nth-child(5) { display: none; }
+  /* Девять колонок в 350 px не помещаются, а горизонтальная прокрутка внутри
+     карточки на телефоне неудобна. Оставляем место, игрока и ту единственную
+     метрику, по которой сейчас сортируют (её помечает leaderboard.js). */
+  .lb-table th[data-sort]:not(.is-sorted),
+  .lb-table td.mono:not(.is-sorted) { display: none; }
 
   .tabs .tab { padding: 12px 11px; font-size: 13px; }
 
   .hero__float { display: none; }
 
   .auth__right { padding: 20px 16px 40px; }
+
+  /* Ниже 560 px тесно: слово Stremt уступает место кнопкам.
+     Сами кнопки остаются обе — «Войти» нужен вернувшемуся пользователю. */
+  .btn-group button { padding: 0 12px; }
+
+  .landing__nav .logo-word { display: none; }
+  .landing__nav .btn {
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 13px;
+  }
+
+  /* Витрина лендинга: две карточки в ряд на телефоне дают ~135 px под текст,
+     и ссылка «Весь рейтинг» вылезает за край экрана. Ставим в одну колонку. */
+  body[data-page="landing"] .grid--2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ==========================================================================
+   Сенсорные экраны и телефоны
+   Правила ниже касаются не ширины, а способа ввода: палец вместо мыши.
+   ========================================================================== */
+
+/* iOS Safari сам увеличивает страницу, когда фокус попадает в поле с кеглем
+   меньше 16px, и обратно уже не отматывает. Ниже 860px поля укрупняем. */
+@media (max-width: 860px) {
+  .input,
+  .textarea,
+  .select,
+  .search-box input,
+  #msg-input,
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Кнопки-иконки в шапке зажимались соседями до 29px по ширине */
+  .icon-btn {
+    flex: 0 0 auto;
+    min-width: 42px;
+    min-height: 42px;
+  }
+
+  .topnav__menu-btn,
+  #notif-btn,
+  #msg-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Кнопки в один ряд с полем не должны сжиматься до нечитаемого */
+  .btn { min-height: 42px; }
+  .btn--sm { min-height: 36px; }
+
+  /* Переключатели вида «Все / Лайки / Комментарии» — inline-flex без переноса.
+     На узком экране они утаскивали вбок всю страницу (на 320 px до 504 px
+     ширины). Делаем полосу прокручиваемой, все варианты остаются доступны. */
+  .btn-group {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .btn-group::-webkit-scrollbar { display: none; }
+
+  .btn-group button {
+    flex: 0 0 auto;
+    min-height: 36px;
+  }
+
+  /* Длинное название игры в чипе не переносится и уезжает за край карточки
+     (там overflow: hidden, поэтому текст просто обрывался без многоточия) */
+  .chip,
+  .tag-game {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Полосы вкладок и чипсов листаются вбок. overscroll-behavior не даёт
+     свайпу уйти в жест «назад» браузера, когда полоса домотана до края. */
+  .tabs,
+  .scroll-x,
+  .settings-nav {
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Модалка на телефоне почти во весь экран, с отступом под вырез и полоску */
+  .modal {
+    width: calc(100vw - 24px);
+    max-width: none;
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+
+  .lightbox__close {
+    top: calc(12px + env(safe-area-inset-top));
+    right: 12px;
+  }
+}
+
+/* Пока открыт оверлей, страница под ним зафиксирована из utils.js */
+body.is-locked {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Устройства без наведения: подсказки .tip после касания залипали
+   на экране до следующего тапа, поэтому показываем их только там,
+   где действительно есть курсор. */
+@media (hover: hover) and (pointer: fine) {
+  .tip:hover::after { opacity: 1; transform: translateX(-50%); }
+}
+
+@media (hover: none) {
+  .tip::after { display: none; }
+}
+
+/* Убираем серую вспышку по тапу и задержку 300 мс у кликабельного */
+@media (pointer: coarse) {
+  a,
+  button,
+  .btn,
+  .icon-btn,
+  .tab,
+  .act,
+  .chip,
+  .menu__item,
+  .mobilenav__item {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Отклик на нажатие: на тач-экране :hover не сообщает ничего полезного,
+     а :active виден сразу. Трогаем только прозрачность, чтобы не переопределять
+     фон кнопок вроде .btn--primary. */
+  .btn:active,
+  .icon-btn:active,
+  .tab:active,
+  .act:active,
+  .mobilenav__item:active { opacity: 0.65; }
 }
 
 /* Печать */

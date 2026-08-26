@@ -372,6 +372,47 @@
     io.observe(sentinel);
   };
 
+  /* ------------------------------------------------ Блокировка прокрутки -- */
+  /**
+   * Пока открыт оверлей (модалка, лайтбокс, боковое меню), страница под ним
+   * не должна прокручиваться. На телефонах overflow:hidden у body ненадёжен,
+   * поэтому фиксируем body и запоминаем позицию.
+   * Счётчик нужен, чтобы вложенные оверлеи не разблокировали страницу раньше времени.
+   */
+  var lockCount = 0;
+  var lockTop = 0;
+
+  U.lockScroll = function () {
+    lockCount++;
+    if (lockCount > 1) return;
+    lockTop = window.scrollY || document.documentElement.scrollTop || 0;
+    document.body.style.position = "fixed";
+    document.body.style.top = -lockTop + "px";
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+    document.body.classList.add("is-locked");
+  };
+
+  U.unlockScroll = function () {
+    if (!lockCount) return;
+    lockCount--;
+    if (lockCount) return;
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    document.body.classList.remove("is-locked");
+    /* Мгновенно: у html выставлен scroll-behavior: smooth, и плавный возврат
+       на прежнее место выглядел бы как самопроизвольная прокрутка страницы */
+    try {
+      window.scrollTo({ top: lockTop, left: 0, behavior: "instant" });
+    } catch (e) {
+      window.scrollTo(0, lockTop);
+    }
+  };
+
   /* Простая шина событий */
   var bus = {};
 

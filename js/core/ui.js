@@ -70,11 +70,15 @@
     modal.appendChild(head);
     modal.appendChild(body);
 
+    var closed = false;
     var api = {
       root: modal,
       body: body,
       close: function () {
+        if (closed) return;
+        closed = true;
         document.removeEventListener("keydown", onKey);
+        U.unlockScroll();
         backdrop.style.animation = "fade-in 140ms reverse both";
         setTimeout(function () { backdrop.remove(); }, 130);
       }
@@ -100,13 +104,16 @@
     backdrop.addEventListener("mousedown", function (e) {
       if (e.target === backdrop && opts.dismissible !== false) api.close();
     });
-    closeBtn.addEventListener("click", api.close);
+    /* Через обёртку, а не ссылкой: confirm и prompt подменяют api.close позже,
+       чтобы разрешить своё обещание — по ссылке подмена бы не сработала */
+    closeBtn.addEventListener("click", function () { api.close(); });
 
     function onKey(e) {
       if (e.key === "Escape") api.close();
     }
     document.addEventListener("keydown", onKey);
 
+    U.lockScroll();
     document.body.appendChild(backdrop);
     var focusable = modal.querySelector("input, textarea, button.btn--primary");
     if (focusable) setTimeout(function () { focusable.focus(); }, 60);
@@ -186,9 +193,13 @@
     var box = U.el("div.lightbox", { html: innerHTML });
     var close = U.el("button.icon-btn.lightbox__close", { html: GH.icon("x", 20), "aria-label": "Закрыть" });
     box.appendChild(close);
+    var killed = false;
     function kill() {
+      if (killed) return;
+      killed = true;
       box.remove();
       document.removeEventListener("keydown", onKey);
+      U.unlockScroll();
     }
     function onKey(e) { if (e.key === "Escape") kill(); }
     box.addEventListener("click", function (e) {
@@ -196,6 +207,7 @@
     });
     close.addEventListener("click", kill);
     document.addEventListener("keydown", onKey);
+    U.lockScroll();
     document.body.appendChild(box);
     return kill;
   };

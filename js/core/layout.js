@@ -352,10 +352,25 @@
           : "") +
         this.navItemsHTML();
       back.appendChild(drawer);
+      U.lockScroll();
       document.body.appendChild(back);
-      function kill() { back.remove(); }
+      var killed = false;
+      function kill() {
+        if (killed) return;
+        killed = true;
+        back.remove();
+        U.unlockScroll();
+        document.removeEventListener("keydown", onEsc);
+      }
+      function onEsc(e) { if (e.key === "Escape") kill(); }
+      document.addEventListener("keydown", onEsc);
       back.addEventListener("click", function (e) {
         if (e.target === back || e.target.closest("[data-close]")) kill();
+      });
+      /* Переход по пункту меню тоже закрывает панель — иначе после возврата
+         «назад» страница осталась бы заблокированной */
+      back.addEventListener("click", function (e) {
+        if (e.target.closest("a[href]")) kill();
       });
     },
 

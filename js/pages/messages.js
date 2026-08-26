@@ -15,7 +15,11 @@
     init: function () {
       var me = GH.store.me();
       var chats = GH.store.chatsFor(me.id);
-      state.chatId = U.qs("chat") || (chats[0] ? chats[0].id : null);
+      /* На узком экране список и переписка занимают один и тот же столбец.
+         Автовыбор первого чата спрятал бы список за перепиской, поэтому
+         на телефоне открываем именно список, а чат — только по явной ссылке ?chat= */
+      var narrow = window.matchMedia("(max-width: 860px)").matches;
+      state.chatId = U.qs("chat") || (!narrow && chats[0] ? chats[0].id : null);
 
       this.renderList();
       this.renderChat();
@@ -180,6 +184,11 @@
       view.addEventListener("click", function (e) {
         if (e.target.closest("[data-back]")) {
           wrap.classList.remove("show-chat");
+          /* Убираем ?chat= — иначе перезагрузка снова открыла бы переписку
+             поверх списка, из которого пользователь только что вышел */
+          state.chatId = null;
+          U.setQs({ chat: null }, true);
+          self.renderList();
           return;
         }
         if (e.target.closest("[data-send]")) {
